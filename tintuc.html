@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GenZ News - Cổng Tin Tức & Quản Trị Đồ Án</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="header-inner">
+            <div class="logo">⚡ GENZ<span>NEWS</span></div>
+            <p class="slogan">Nhịp đập Công nghệ – Esport – Đời sống sinh viên 24/7</p>
+        </div>
+    </header>
+
+    <!-- MENU ĐIỀU HƯỚNG -->
+    <nav>
+        <a href="#" class="nav-link active" onclick="switchTab('home', this)">Trang Chủ</a>
+        <a href="#" class="nav-link" onclick="filterCategory('Công Nghệ', this)">Công Nghệ</a>
+        <a href="#" class="nav-link" onclick="filterCategory('Esport & Game', this)">Esport & Game</a>
+        <a href="#" class="nav-link" onclick="filterCategory('Đời Sống', this)">Đời Sống</a>
+        <a href="#" class="nav-link" onclick="switchTab('admin', this)">⚙️ Trang Quản Trị (CRUD)</a>
+        <a href="#footer-info" class="nav-link">Liên Hệ</a>
+    </nav>
+
+    <!-- BANNER (Chỉ hiện ở trang chủ) -->
+    <section class="hero-banner" id="hero-banner-section">
+        <div class="banner-overlay">
+            <span class="banner-tag">🔥 TIN TIÊU ĐIỂM</span>
+            <h2>Kỷ Nguyên AI & Màn Hình 120Hz Trên Thiết Bị Di Động</h2>
+            <p>Khám phá những công nghệ đột phá định hình lại cách học tập và giải trí của thế hệ trẻ.</p>
+            <button class="btn-banner" onclick="openArticleDetail(1)">Đọc Bài Viết Ngay &rarr;</button>
+        </div>
+    </section>
+
+    <!-- KHỐI TIỆN ÍCH -->
+    <section class="highlights-bar" id="highlights-section">
+        <div class="highlight-box">
+            <div class="icon">🚀</div>
+            <div><h4>Cập Nhật Nhanh</h4><p>Tin tức nóng hổi</p></div>
+        </div>
+        <div class="highlight-box">
+            <div class="icon">✅</div>
+            <div><h4>Nguồn Tin Chuẩn</h4><p>Kiểm duyệt uy tín</p></div>
+        </div>
+        <div class="highlight-box">
+            <div class="icon">🎁</div>
+            <div><h4>Deal Sinh Viên</h4><p>Ưu đãi thiết bị</p></div>
+        </div>
+        <div class="highlight-box">
+            <div class="icon">🎧</div>
+            <div><h4>Hỗ Trợ 24/7</h4><p>Giải đáp thông tin</p></div>
+        </div>
+    </section>
+
+    <!-- NỘI DUNG CHÍNH -->
+    <div class="container">
+        
+        <main>
+            <!-- 1. GIAO DIỆN TRANG CHỦ & DANH SÁCH TIN -->
+            <div id="home-view">
+                <div class="section-heading" id="list-heading">
+                    <h3>📰 DANH SÁCH BÀI VIẾT</h3>
+                    <div class="heading-line"></div>
+                </div>
+                <section id="news-list-view" class="news-grid"></section>
+            </div>
+
+            <!-- 2. GIAO DIỆN CHI TIẾT BÀI VIẾT -->
+            <article id="article-detail-view" class="article-detail" style="display: none;">
+                <button class="btn-back" onclick="switchTab('home')">&larr; Quay lại trang chủ</button>
+                <span id="detail-category" class="badge">Chuyên mục</span>
+                <h2 id="detail-title">Tiêu đề bài viết</h2>
+                <p class="meta-info">Đăng ngày: <span id="detail-date"></span> | Biên tập viên: <strong>GenZ Team</strong></p>
+                
+                <div class="detail-img-wrap">
+                    <img id="detail-image" src="" alt="Ảnh bài viết" class="detail-img">
+                </div>
+                
+                <div id="detail-body" class="detail-body"></div>
+
+                <!-- Bình luận -->
+                <div class="comment-section">
+                    <h3>💬 Bình luận của bạn đọc</h3>
+                    <form id="comment-form" onsubmit="addComment(event)">
+                        <input type="text" id="comment-name" placeholder="Họ tên của bạn..." required>
+                        <textarea id="comment-text" rows="3" placeholder="Chia sẻ ý kiến..." required></textarea>
+                        <button type="submit" class="btn-submit">Gửi Bình Luận</button>
+                    </form>
+                    <ul id="comment-list" class="comment-list"></ul>
+                </div>
+            </article>
+
+            <!-- 3. GIAO DIỆN QUẢN TRỊ ADMIN (THÊM, SỬA, XÓA) -->
+            <section id="admin-view" style="display: none;" class="admin-panel">
+                <div class="section-heading">
+                    <h3>⚙️ QUẢN LÝ BÀI VIẾT (THÊM - SỬA - XÓA)</h3>
+                    <div class="heading-line"></div>
+                </div>
+
+                <!-- Form Thêm / Sửa bài viết -->
+                <div class="admin-form-box">
+                    <h4 id="form-title">➕ Thêm Bài Viết Mới</h4>
+                    <form id="news-form" onsubmit="saveArticle(event)">
+                        <input type="hidden" id="edit-id">
+                        <label>Tiêu đề bài viết:</label>
+                        <input type="text" id="admin-title" required placeholder="Nhập tiêu đề...">
+                        
+                        <label>Chuyên mục:</label>
+                        <select id="admin-category">
+                            <option value="Công Nghệ">Công Nghệ</option>
+                            <option value="Esport & Game">Esport & Game</option>
+                            <option value="Đời Sống">Đời Sống</option>
+                        </select>
+
+                        <label>Link hình ảnh minh họa:</label>
+                        <input type="text" id="admin-image" required placeholder="Dán link ảnh (URL)...">
+
+                        <label>Tóm tắt ngắn (Sapo):</label>
+                        <textarea id="admin-summary" rows="2" required placeholder="Tóm tắt ngắn gọn..."></textarea>
+
+                        <label>Nội dung chi tiết:</label>
+                        <textarea id="admin-content" rows="5" required placeholder="Nội dung đầy đủ..."></textarea>
+
+                        <button type="submit" class="btn-submit" id="btn-save-action">Lưu Bài Viết</button>
+                        <button type="button" class="btn-back" onclick="resetAdminForm()" style="margin-left: 10px;">Hủy</button>
+                    </form>
+                </div>
+
+                <!-- Bảng danh sách quản lý -->
+                <div class="admin-table-box">
+                    <h4>📋 Danh Sách Bài Viết Trong Hệ Thống</h4>
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Tiêu đề</th>
+                                <th>Chuyên mục</th>
+                                <th>Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-table-body"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+        <!-- SIDEBAR -->
+        <aside id="sidebar-section">
+            <div class="widget">
+                <h3>🔍 Tìm Kiếm Nhanh</h3>
+                <input type="search" id="searchInput" placeholder="Gõ từ khóa..." onkeyup="searchNews()">
+            </div>
+
+            <div class="widget">
+                <h3>📂 Chuyên Mục Hot</h3>
+                <ul class="category-list">
+                    <li onclick="filterCategory('Công Nghệ')"><span>📱 Công Nghệ Số</span></li>
+                    <li onclick="filterCategory('Esport & Game')"><span>🎮 Esport & Game</span></li>
+                    <li onclick="filterCategory('Đời Sống')"><span>💡 Đời Sống Gen Z</span></li>
+                </ul>
+            </div>
+
+            <div class="widget promo-widget">
+                <h3>🎉 Góc Săn Deal Sinh Viên</h3>
+                <p>Giảm ngay 15% phụ kiện khi nhập mã <strong>SINHVIEN2026</strong>!</p>
+            </div>
+        </aside>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer id="footer-info">
+        <div class="footer-grid">
+            <div>
+                <h4>⚡ GENZ NEWS PORTAL</h4>
+                <p>Kênh thông tin giải trí, công nghệ và kỹ năng dành riêng cho sinh viên Việt Nam.</p>
+            </div>
+            <div>
+                <h4>Chính Sách & Quy Định</h4>
+                <p>Điều khoản sử dụng • Bảo mật thông tin • Quy chế bản quyền</p>
+            </div>
+            <div>
+                <h4>Hỗ Trợ Thông Tin 24/7 (Trang Liên Hệ)</h4>
+                <p>Email: toasoan@genznews.vn<br>Hotline: 1900 6868<br>Địa chỉ: Trường Đại học Kinh doanh và Công nghệ Hà Nội (HUBT)</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 GenZ News - Đồ án Môn học Thiết kế Web.
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
